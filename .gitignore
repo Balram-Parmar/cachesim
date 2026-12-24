@@ -9,7 +9,6 @@
 CMakeCache.txt
 CMakeFiles/
 cmake_install.cmake
-CTestTestfile.cmake
 compile_commands.json
 CMakeUserPresets.json
 

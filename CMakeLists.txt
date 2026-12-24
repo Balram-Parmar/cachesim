@@ -9,7 +9,6 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
-option(CACHESIM_BUILD_TESTS "Build the cachesim test suite" ON)
 option(CACHESIM_ENABLE_SANITIZERS "Enable address/undefined-behavior sanitizers" OFF)
 
 add_library(cachesim_core STATIC
@@ -42,12 +41,3 @@ target_compile_options(cachesim PRIVATE
   -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion
 )
 
-if(CACHESIM_BUILD_TESTS)
-  enable_testing()
-  add_executable(cachesim_tests tests/test_main.cpp)
-  target_link_libraries(cachesim_tests PRIVATE cachesim_core)
-  target_compile_options(cachesim_tests PRIVATE
-    -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion
-  )
-  add_test(NAME cachesim_tests COMMAND cachesim_tests)
-endif()

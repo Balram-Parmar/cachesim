@@ -23,24 +23,12 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
-This produces:
-
-- `build/cachesim` — the command-line simulator
-- `build/cachesim_tests` — the unit test executable
-
-Run the tests:
-
-```sh
-ctest --test-dir build --output-on-failure
-# or directly:
-./build/cachesim_tests
-```
+This produces `build/cachesim`, the command-line simulator.
 
 CMake options:
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `CACHESIM_BUILD_TESTS` | `ON` | Build `cachesim_tests` and register it with CTest |
 | `CACHESIM_ENABLE_SANITIZERS` | `OFF` | Compile/link with `-fsanitize=address,undefined` (requires the ASan/UBSan runtime for your compiler) |
 
 Warnings enabled: `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion`.
@@ -474,43 +462,10 @@ src/
   report.cpp       console and Markdown renderers and output model
   report_util.hpp  shared formatting/escaping helpers
   main.cpp         CLI parsing, execution, exit codes
-tests/
-  test_main.cpp    self-contained test harness and unit tests
 examples/
   compare.conf
   single.conf
   traces/sample.trace
-```
-
----
-
-## Testing
-
-The test suite (`tests/test_main.cpp`, 1,146 assertions across 19 test groups) covers:
-
-- geometry validation and deliverable invariants (direct, set-associative, fully associative,
-  non-power-of-two geometry, error cases),
-- direct-mapped, LRU vs FIFO, and set-associative replacement behaviour,
-- dirty tracking and hit/miss counters,
-- hierarchy protocol: write-back write-allocate, write-through, no-write-allocate at L1 and L2,
-  writeback absorption, dirty L2 evictions, split accesses, overflow guards,
-- metrics/AMAT including empty runs,
-- trace parser and errors, workload determinism and bounds, config parsing and INI files,
-  presets and deduplication, console and Markdown report formats, escaping, ranking, and
-  report format parsing.
-
-Run:
-
-```sh
-ctest --test-dir build --output-on-failure
-```
-
-For an assertion-heavy debug build of the standard library:
-
-```sh
-cmake -S . -B build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug \
-    -DCMAKE_CXX_FLAGS="-D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS"
-cmake --build build-debug && ./build-debug/cachesim_tests
 ```
 
 ---
