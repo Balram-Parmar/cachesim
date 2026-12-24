@@ -1,0 +1,74 @@
+# sample.trace - compact hand-written workload for cachesim
+# Syntax: R/W/L/S <address> [size]; addresses are decimal or 0x-hex.
+# Default size is 1 byte. L is an alias for R; S is an alias for W.
+
+# --- warm-up: stream through 8 cache lines (512 bytes) ---
+R 0x0000
+R 0x0040
+R 0x0080
+R 0x00c0
+R 0x0100
+R 0x0140
+R 0x0180
+R 0x01c0
+
+# --- revisit the hot lines (hits) ---
+L 0x0000
+L 0x0040
+L 0x0080
+
+# --- resident writes: write hits in L1 (write-back keeps them local) ---
+S 0x0040 8
+W 0x00c0 8
+W 0x0040 4
+W 0x00c0 4
+
+# --- unaligned 8-byte write crossing from line 0x0040 into 0x0080 ---
+W 0x007c 8
+
+# --- stride-4KiB accesses: all map to set 0 in a 32 KiB, 8-way L1 (64 sets) ---
+R 0x1000
+R 0x2000
+R 0x3000
+R 0x4000
+R 0x5000
+R 0x6000
+R 0x7000
+R 0x8000
+
+# --- the ninth address in the same set forces a conflict eviction ---
+W 0x1000 8
+R 0x9000
+R 0x1000
+R 0x0000
+
+# --- streaming pass over 24 lines; block size changes how many misses occur ---
+R 0x00000
+R 0x00040
+R 0x00080
+R 0x000c0
+R 0x00100
+R 0x00140
+R 0x00180
+R 0x001c0
+R 0x00200
+R 0x00240
+R 0x00280
+R 0x002c0
+R 0x00300
+R 0x00340
+R 0x00380
+R 0x003c0
+R 0x00400
+R 0x00440
+R 0x00480
+R 0x004c0
+R 0x00500
+R 0x00540
+R 0x00580
+R 0x005c0
+
+# --- decimal addresses are accepted too ---
+R 4096
+S 4160 4
+2048
