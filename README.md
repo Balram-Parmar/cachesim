@@ -1,6 +1,5 @@
 # cachesim
 
-[![CI](https://github.com/Balram-Parmar/cachesim/actions/workflows/ci.yml/badge.svg)](https://github.com/Balram-Parmar/cachesim/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A self-contained C++20 simulator for a two-level CPU cache hierarchy (L1 + L2 + main memory).
@@ -15,8 +14,7 @@ No external libraries are required.
 
 ## Build
 
-Requirements: a C++20 compiler (tested with GCC 16.2 and Clang 22) and CMake 3.16+
-(Ninja or Make).
+Requirements: a C++20 compiler (tested with GCC 16.2) and CMake 3.16+ (Ninja or Make).
 
 ```sh
 git clone https://github.com/Balram-Parmar/cachesim.git
@@ -44,16 +42,8 @@ CMake options:
 | --- | --- | --- |
 | `CACHESIM_BUILD_TESTS` | `ON` | Build `cachesim_tests` and register it with CTest |
 | `CACHESIM_ENABLE_SANITIZERS` | `OFF` | Compile/link with `-fsanitize=address,undefined` (requires the ASan/UBSan runtime for your compiler) |
-| `CACHESIM_WARNINGS_AS_ERRORS` | `OFF` | Treat compiler warnings as errors (`-Werror`, or `/WX` on MSVC) |
 
-Warnings enabled on GCC/Clang: `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion`.
-MSVC builds use `/W4 /permissive-`.
-
-To install the CLI into a prefix:
-
-```sh
-cmake --install build --prefix "$HOME/.local"
-```
+Warnings enabled: `-Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion`.
 
 ---
 
@@ -466,7 +456,6 @@ CMakeLists.txt
 LICENSE
 README.md
 .gitignore
-.github/workflows/ci.yml
 include/cachesim/
   cache.hpp        single-cache API, config, geometry, stats, eviction info
   hierarchy.hpp    two-level hierarchy config, stats, access API
@@ -523,9 +512,6 @@ cmake -S . -B build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug \
     -DCMAKE_CXX_FLAGS="-D_GLIBCXX_DEBUG -D_GLIBCXX_ASSERTIONS"
 cmake --build build-debug && ./build-debug/cachesim_tests
 ```
-
-Continuous integration runs on GitHub Actions (`.github/workflows/ci.yml`): GCC and Clang
-builds in Release and Debug with warnings as errors, plus an ASan/UBSan test job.
 
 ---
 
